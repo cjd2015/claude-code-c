@@ -113,7 +113,13 @@ lib/                  - Third-party libraries (cJSON)
 - 55 registered tools
 - 11 core modules
 - Multi-provider LLM support
+- Code generation engine prototype
+- Docker and CI/CD ready
 
 ## Version
 
 v1.0 - Initial release with multi-provider support
+
+## Repository
+
+https://github.com/cjd2015/claude-code-c
