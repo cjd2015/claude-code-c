@@ -1,0 +1,64 @@
+# Build directories
+build/
+build-*/
+Debug/
+Release/
+*.exe
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.obj
+*.o
+
+# Generated files
+generated/
+sessions/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+logs/
+
+# Test files
+test.json
+test.txt
+.todo.json
+.todo.txt
+
+# Python files (if any)
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+
+# Node.js files
+node_modules/
+
+# CMake files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# Temporary files
+*.tmp
+*.temp
+
+# Documentation build files
+docs/_build/
+
+# User-specific files
+*.user
+*.suo

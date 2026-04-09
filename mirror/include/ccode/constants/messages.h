@@ -1,0 +1,6 @@
+#ifndef CCODE_CONSTANTS_MESSAGES_H
+#define CCODE_CONSTANTS_MESSAGES_H
+
+#define NO_CONTENT_MESSAGE "(no content)"
+
+#endif

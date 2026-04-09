@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  claude-code-c:
+    build: .
+    container_name: claude-code-c
+    restart: unless-stopped
+    volumes:
+      - ./sessions:/app/sessions
+      - ./generated:/app/generated
+      - ./providers.json:/app/providers.json
+      - ./test.json:/app/test.json
+    environment:
+      - CCODE_HOME=/app
+      - CCODE_VERBOSE=${CCODE_VERBOSE:-false}
+    command: doctor
+    healthcheck:
+      test: ["CMD", "claude-code-c", "doctor"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # API服务（未来扩展）
+  # api-gateway:
+  #   build: ./api
+  #   container_name: claude-code-api
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     - CCODE_SERVICE_URL=http://claude-code-c:8081
+  #     - JWT_SECRET=${JWT_SECRET}
+  #   depends_on:
+  #     - claude-code-c
+  #     - postgres
+  #     - redis
+
+  # PostgreSQL数据库（未来扩展）
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: claude-code-postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: claude_code
+  #     POSTGRES_USER: claude_user
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U claude_user"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # Redis缓存（未来扩展）
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: claude-code-redis
+  #   restart: unless-stopped
+  #   command: redis-server --appendonly yes
+  #   volumes:
+  #     - redis_data:/data
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # 监控（未来扩展）
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   container_name: claude-code-prometheus
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+  #     - prometheus_data:/prometheus
+  #   ports:
+  #     - "9090:9090"
+  #   command:
+  #     - '--config.file=/etc/prometheus/prometheus.yml'
+  #     - '--storage.tsdb.path=/prometheus'
+  #     - '--web.console.libraries=/etc/prometheus/console_libraries'
+  #     - '--web.console.templates=/etc/prometheus/consoles'
+  #     - '--storage.tsdb.retention.time=200h'
+  #     - '--web.enable-lifecycle'
+
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   container_name: claude-code-grafana
+  #   restart: unless-stopped
+  #   environment:
+  #     - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+  #   volumes:
+  #     - grafana_data:/var/lib/grafana
+  #     - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+  #     - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - prometheus
+
+volumes:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:

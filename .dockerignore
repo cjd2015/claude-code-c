@@ -1,0 +1,54 @@
+# 忽略构建目录
+build/
+build-*/
+
+# 忽略生成的文件
+generated/
+sessions/
+
+# 忽略IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 忽略操作系统文件
+.DS_Store
+Thumbs.db
+
+# 忽略日志文件
+*.log
+logs/
+
+# 忽略测试文件
+test.json
+test.txt
+
+# 忽略临时文件
+*.tmp
+*.temp
+
+# 忽略文档构建文件
+docs/_build/
+
+# 忽略Python虚拟环境
+venv/
+env/
+.venv/
+
+# 忽略Node.js依赖
+node_modules/
+
+# 忽略CMake缓存
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# 忽略编译产物
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
